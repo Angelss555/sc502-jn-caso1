@@ -1,0 +1,253 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+    Created on : 26 jun 2026, 18:41:29
+    Author     : Ángel Felipe Rodríguez Vargas
+*/
+
+/* Configuración Global (Responsive) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Fondo generado con IA */
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(0, 184, 148, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(127, 202, 252, 0.4) 0%, transparent 50%),
+        linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 50%, #e0f7fa 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #1a2530;
+    padding: 30px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Esferas celestes en el fondo */
+body::before, body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.1) 40%, rgba(0,120,215,0.15) 80%, transparent 100%);
+    box-shadow: inset -3px -3px 8px rgba(0,0,0,0.05), 0 5px 15px rgba(0,0,0,0.05);
+    z-index: -1;
+    pointer-events: none;
+}
+body::before {
+    width: 120px;
+    height: 120px;
+    top: 15%;
+    left: 8%;
+    animation: flotar 8s ease-in-out infinite alternate;
+}
+body::after {
+    width: 80px;
+    height: 80px;
+    bottom: 20%;
+    right: 10%;
+    animation: flotar 6s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-20px) scale(1.05); }
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+/* Título con resplandor */
+h1 {
+    color: #005a9e;
+    font-weight: 700;
+    font-size: 2.6rem;
+    letter-spacing: -0.5px;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 1)) 
+            drop-shadow(0 0 2px rgba(255, 255, 255, 1));
+}
+
+/* Ventana glassy */
+section {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(240, 248, 255, 0.35) 100%);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    /* Efecto borroso de vidrio */
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-top: 1.5px solid rgba(255, 255, 255, 0.85);
+    border-left: 1.5px solid rgba(255, 255, 255, 0.75);
+    /* Sombreado de vidrio */
+    box-shadow: 0 15px 35px rgba(0, 76, 153, 0.15), 
+                inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    position: relative;
+}
+
+.grupo {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #004c99;
+    font-size: 0.95rem;
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.8);
+}
+
+/* Espacios para llenar los campos */
+input {
+    width: 100%;
+    padding: 11px 15px;
+    border: 1px solid rgba(0, 90, 158, 0.3);
+    border-top-color: rgba(0, 90, 158, 0.45);
+    border-radius: 30px; 
+    background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(235,245,255,0.85) 100%);
+    outline: none;
+    color: #222;
+    font-size: 0.95rem;
+    box-shadow: inset 0 2px 3px rgba(0,90,158,0.1), 0 1px 1px rgba(255,255,255,0.5);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input:focus {
+    border-color: #0078d7;
+    /* Resplandor al pasar el mouse */
+    box-shadow: 0 0 10px rgba(0, 153, 255, 0.75), 
+                inset 0 1px 2px rgba(0,0,0,0.05);
+    background: #ffffff;
+}
+
+/* Botón con acabado brillante */
+button {
+    /* Efecto degradado cortado al 50% que simula el reflejo */
+    background: linear-gradient(180deg, 
+                #a6daff 0%, 
+                #5cb1f7 49%, 
+                #1984e3 50%, 
+                #005eb3 85%, 
+                #004585 100%);
+    color: white;
+    border: 1px solid #003366;
+    padding: 12px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-shadow: 0 -1px 1px rgba(0, 43, 92, 0.75);
+    /* Brillo de borde interno superior del botón */
+    box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.5), 
+                0 4px 10px rgba(0,40,80,0.25);
+    transition: all 0.2s ease-in-out;
+}
+
+button:hover {
+    background: linear-gradient(180deg, 
+                #c2e7ff 0%, 
+                #7ac3ff 49%, 
+                #3798f0 50%, 
+                #0078d7 85%, 
+                #0056a3 100%);
+    transform: translateY(-1px);
+    box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.7), 
+                0 0 12px rgba(0, 120, 215, 0.6);
+}
+
+button:active {
+    background: linear-gradient(180deg, #003b73 0%, #0056a3 100%);
+    box-shadow: inset 0 3px 5px rgba(0,0,0,0.4);
+    transform: translateY(1px);
+}
+
+#mensaje {
+    margin-top: 18px;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Alertas del sistema translúcidas */
+.error { 
+    color: #5c0000; 
+    background: linear-gradient(180deg, rgba(255, 220, 220, 0.8) 0%, rgba(255, 180, 180, 0.7) 100%);
+    border: 1px solid #ff4d4d;
+    box-shadow: 0 4px 10px rgba(255,0,0,0.05);
+}
+
+.exito { 
+    color: #004d26; 
+    background: linear-gradient(180deg, rgba(210, 255, 225, 0.8) 0%, rgba(170, 245, 195, 0.7) 100%);
+    border: 1px solid #2ecc71;
+    box-shadow: 0 4px 10px rgba(0,200,0,0.05);
+}
+
+/* Tabla Completa */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 25px;
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 90, 158, 0.25);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
+
+th {
+    /* Encabezado azul marino */
+    background: linear-gradient(180deg, #70beee 0%, #3598e9 49%, #0a73ce 50%, #00569e 100%);
+    color: white;
+    padding: 14px;
+    font-weight: 600;
+    text-align: left;
+    text-shadow: 0 -1px 1px rgba(0, 40, 80, 0.5);
+    border-bottom: 1px solid #003b73;
+}
+
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(0, 90, 158, 0.08);
+    color: #222;
+    font-size: 0.95rem;
+    transition: background 0.15s ease;
+}
+
+/* Filas estilo Excel 2007 */
+tr:nth-child(even) td {
+    background: rgba(230, 242, 255, 0.35);
+}
+
+/* Efecto luminoso en celdas */
+tr:hover td {
+    background: linear-gradient(180deg, rgba(179, 226, 255, 0.5) 0%, rgba(138, 209, 255, 0.5) 100%);
+    color: #000;
+    font-weight: 500;
+}
+
+/* Estados de las notas: aprobado y reprobado */
+.reprobado {
+    color: #c0392b;
+    background-color: #fce4e4;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.aprobado {
+    color: #27ae60;
+    background-color: #e8f8f5;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}

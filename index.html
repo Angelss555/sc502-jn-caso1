@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Registro de Estudiantes</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+
+    <body>
+
+        <header>
+            <h1>Registro de Estudiantes</h1>
+        </header>
+
+        <main>
+
+            <!-- Sección del Formulario -->
+            <section class="formulario">
+                <h2>Agregar Estudiante</h2>
+
+                <form id="formEstudiante">
+                    <div class="grupo">
+                        <label for="nombre">Nombre:</label>
+                        <!-- Se usa el required para autocompletar el campo -->
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+
+                    <div class="grupo">
+                        <label for="apellidos">Apellidos:</label>
+                        <input type="text" id="apellidos" name="apellidos" required>
+                    </div>
+
+                    <div class="grupo">
+                        <label for="nota">Nota:</label>
+                        <!-- Se usa el required para permitir solo números enteros -->
+                        <input type="number" id="nota" name="nota" min="0" max="100" step="1" required>
+                    </div>
+
+                    <button type="submit">Agregar Estudiante</button>
+                </form>
+
+                <!-- Mensaje de éxito o error para el usuario -->
+                <p id="mensaje"></p>
+            </section>
+
+            <!-- Sección de la tabla -->
+            <section class="tabla-estudiantes">
+                <h2>Lista de Estudiantes</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Apellidos</th>
+                            <th>Nota</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <!-- El JavaScript rellenará este espacio de forma dinámica -->
+                    <tbody id="tablaBody"></tbody>
+                </table>
+            </section>
+
+            <!-- Sección de estadísticas -->
+            <section class="resumen">
+                <h2>Resumen de Notas</h2>
+                <p id="mayorNota">Nota más alta: --</p>
+                <p id="promedio">Promedio general: --</p>
+                <p id="menorNota">Nota más baja: --</p>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>© Ángel Felipe Rodríguez Vargas</p>
+        </footer>
+
+        <script src="script.js"></script>
+    </body>
+</html>
+
+<!-- Fin de l código :D -->
